@@ -7,10 +7,10 @@ module "cdn_profile" {
   version  = "0.1.9"
   for_each = var.cdn_profiles
 
-  name                         = each.value.name
+  name                         = local.cdn_profiles_names[each.key]
   location                     = var.location
   resource_group_name          = var.resource_group_name
-  tags                         = coalesce(each.value.tags, var.tags)
+  tags                         = local.cdn_profiles_tags[each.key]
   enable_telemetry             = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   response_timeout_seconds     = each.value.response_timeout_seconds
   sku                          = each.value.sku
